@@ -1,0 +1,8 @@
+__pycache__/
+*.egg-info/
+.venv/
+.pytest_cache/
+build/
+# Raw exports are never committed: only masked ones under tests/fixtures
+exports/
+*.raw.json

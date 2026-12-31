@@ -1,0 +1,300 @@
+{
+  "incidents": [
+    {
+      "IncidentNumber": 16,
+      "Title": "New account added to administrators",
+      "Severity": "High",
+      "Status": "New",
+      "CreatedTime": "2026-12-31 10:02:33.060000+00:00",
+      "FirstActivityTime": "2026-12-31 09:42:10+00:00",
+      "LastActivityTime": "2026-12-31 09:42:10+00:00",
+      "Labels": "[{\"labelName\":\"detection-lab\",\"labelType\":\"User\"}]",
+      "AlertIds": "[\"3c4e6459-9fff-e03d-ad8b-178ae4cf121f\"]",
+      "IncidentUrl": "https://portal.azure.com/#asset/Microsoft_Azure_Security_Insights/Incident/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-sentinel-lab/providers/Microsoft.OperationalInsights/workspaces/law-sentinel-lab/providers/Microsoft.SecurityInsights/Incidents/9389e67a-9179-463f-bdde-06ccfc6fcb23"
+    },
+    {
+      "IncidentNumber": 15,
+      "Title": "Encoded PowerShell command",
+      "Severity": "Medium",
+      "Status": "New",
+      "CreatedTime": "2026-12-31 10:02:00.703333+00:00",
+      "FirstActivityTime": "2026-12-31 09:39:34+00:00",
+      "LastActivityTime": "2026-12-31 09:39:34+00:00",
+      "Labels": "[{\"labelName\":\"detection-lab\",\"labelType\":\"User\"}]",
+      "AlertIds": "[\"dff1ab93-f4ee-7fef-f3cb-1391e78605f9\"]",
+      "IncidentUrl": "https://portal.azure.com/#asset/Microsoft_Azure_Security_Insights/Incident/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-sentinel-lab/providers/Microsoft.OperationalInsights/workspaces/law-sentinel-lab/providers/Microsoft.SecurityInsights/Incidents/8009d2ae-9b66-4436-b532-962f4c34bd9f"
+    },
+    {
+      "IncidentNumber": 14,
+      "Title": "Many failed logins, then a success",
+      "Severity": "High",
+      "Status": "New",
+      "CreatedTime": "2026-12-31 10:01:55.433333+00:00",
+      "FirstActivityTime": "2026-12-31 09:37:08+00:00",
+      "LastActivityTime": "2026-12-31 09:37:08+00:00",
+      "Labels": "[{\"labelName\":\"detection-lab\",\"labelType\":\"User\"}]",
+      "AlertIds": "[\"5f23d39c-6687-c262-18bb-4445ded44851\"]",
+      "IncidentUrl": "https://portal.azure.com/#asset/Microsoft_Azure_Security_Insights/Incident/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-sentinel-lab/providers/Microsoft.OperationalInsights/workspaces/law-sentinel-lab/providers/Microsoft.SecurityInsights/Incidents/0f27d58f-bd45-40b4-a8d1-c3852a1e0b6f"
+    },
+    {
+      "IncidentNumber": 13,
+      "Title": "New Windows service installed",
+      "Severity": "Medium",
+      "Status": "New",
+      "CreatedTime": "2026-12-31 10:01:37.446666+00:00",
+      "FirstActivityTime": "2026-12-31 09:44:51+00:00",
+      "LastActivityTime": "2026-12-31 09:44:51+00:00",
+      "Labels": "[{\"labelName\":\"detection-lab\",\"labelType\":\"User\"}]",
+      "AlertIds": "[\"c8f964bf-72ec-5d2e-4e8d-443c2ea381dc\"]",
+      "IncidentUrl": "https://portal.azure.com/#asset/Microsoft_Azure_Security_Insights/Incident/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-sentinel-lab/providers/Microsoft.OperationalInsights/workspaces/law-sentinel-lab/providers/Microsoft.SecurityInsights/Incidents/d4773c6f-804d-4f5a-a97e-e9c332359ff9"
+    },
+    {
+      "IncidentNumber": 12,
+      "Title": "Command run on a VM through Azure involving one user",
+      "Severity": "Medium",
+      "Status": "New",
+      "CreatedTime": "2026-12-31 09:46:20.050000+00:00",
+      "FirstActivityTime": "2026-12-31 09:36:55+00:00",
+      "LastActivityTime": "2026-12-31 09:42:00+00:00",
+      "Labels": "[{\"labelName\":\"detection-lab\",\"labelType\":\"User\"}]",
+      "AlertIds": "[\"ac53da73-7627-911b-749f-1a8de843cbf6\",\"08574fce-6d66-2d22-81cf-83f0759c9d76\",\"1bebb9c1-b2d7-dc62-4d2e-44be28557eb9\",\"88abfd39-c6d7-dab4-b7d6-913c5c64e2c3\"]",
+      "IncidentUrl": "https://portal.azure.com/#asset/Microsoft_Azure_Security_Insights/Incident/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-sentinel-lab/providers/Microsoft.OperationalInsights/workspaces/law-sentinel-lab/providers/Microsoft.SecurityInsights/Incidents/de999b8a-1d74-44a1-9f3a-bbc8a6497be9"
+    },
+    {
+      "IncidentNumber": 11,
+      "Title": "New account added to administrators",
+      "Severity": "High",
+      "Status": "New",
+      "CreatedTime": "2026-12-28 10:37:11.330000+00:00",
+      "FirstActivityTime": "2026-12-28 09:31:58+00:00",
+      "LastActivityTime": "2026-12-28 10:31:58+00:00",
+      "Labels": "[{\"labelName\":\"detection-lab\",\"labelType\":\"User\"}]",
+      "AlertIds": "[\"f08d3fb4-23b3-2237-7eaf-43e510d1b24c\"]",
+      "IncidentUrl": "https://portal.azure.com/#asset/Microsoft_Azure_Security_Insights/Incident/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-sentinel-lab/providers/Microsoft.OperationalInsights/workspaces/law-sentinel-lab/providers/Microsoft.SecurityInsights/Incidents/eee6a162-a37f-473b-b251-89d87be70e67"
+    },
+    {
+      "IncidentNumber": 10,
+      "Title": "Many failed logins, then a success",
+      "Severity": "High",
+      "Status": "New",
+      "CreatedTime": "2026-12-28 10:36:26.540000+00:00",
+      "FirstActivityTime": "2026-12-28 10:09:52+00:00",
+      "LastActivityTime": "2026-12-28 10:09:52+00:00",
+      "Labels": "[{\"labelName\":\"detection-lab\",\"labelType\":\"User\"}]",
+      "AlertIds": "[\"10141432-df4a-db20-2be8-70e060ab6059\"]",
+      "IncidentUrl": "https://portal.azure.com/#asset/Microsoft_Azure_Security_Insights/Incident/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-sentinel-lab/providers/Microsoft.OperationalInsights/workspaces/law-sentinel-lab/providers/Microsoft.SecurityInsights/Incidents/9f53d3ab-979f-425f-b40b-2e11c39b319c"
+    },
+    {
+      "IncidentNumber": 9,
+      "Title": "Multi-stage incident involving Persistence & Defense evasion involving one user",
+      "Severity": "High",
+      "Status": "New",
+      "CreatedTime": "2026-12-25 11:18:21.050000+00:00",
+      "FirstActivityTime": "2026-12-25 11:06:13+00:00",
+      "LastActivityTime": "2026-12-25 11:20:22+00:00",
+      "Labels": "[]",
+      "AlertIds": "[\"16ddd521-3b49-9823-9f0b-a420b4b0b9f5\",\"5c6aa4ef-5274-1ab4-274e-0151475b861c\",\"a8b0cf1b-db5f-af0c-3cc8-b6ffe950a838\",\"699044ca-aca1-0c82-2a6b-39203245bfee\",\"322082e2-dedf-bc6c-131b-411777423e97\",\"b1c8b76a-2ab0-8c4f-0b78-a6018ec9b743\",\"7ff41cdd-c242-7ac7-37d5-d5bf259e4df0\",\"cacd362f-c645-6954-5665-7aa52fd543c5\"]",
+      "IncidentUrl": "https://portal.azure.com/#asset/Microsoft_Azure_Security_Insights/Incident/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-sentinel-lab/providers/Microsoft.OperationalInsights/workspaces/law-sentinel-lab/providers/Microsoft.SecurityInsights/Incidents/26df0e84-8509-4060-b10e-3bb7aeae85b9"
+    }
+  ],
+  "alerts": [
+    {
+      "SystemAlertId": "08574fce-6d66-2d22-81cf-83f0759c9d76",
+      "AlertName": "Command run on a VM through Azure",
+      "AlertSeverity": "Medium",
+      "StartTime": "2026-12-31 09:42:00.342846+00:00",
+      "EndTime": "2026-12-31 09:42:00.342846+00:00",
+      "Tactics": "Execution",
+      "Techniques": "[\"T1651\"]",
+      "Entities": "[{\"$id\":\"3\",\"Name\":\"user1\",\"UPNSuffix\":\"example.com\",\"IsDomainJoined\":true,\"DisplayName\":\"user1@example.com\",\"Type\":\"account\",\"UserPrincipalName\":\"user1@example.com\",\"AccountName\":\"user1\"},{\"$id\":\"4\",\"Address\":\"203.0.113.1\",\"Type\":\"ip\"},{\"$id\":\"5\",\"ResourceId\":\"/subscriptions/00000000-0000-0000-0000-000000000001/resourcegroups/rg-sentinel-lab/providers/microsoft.compute/virtualmachines/vm-win-lab\",\"Type\":\"azure-resource\"}]",
+      "RuleId": "[\"d127f754-6a73-483b-8875-319d2c9f50f0\"]"
+    },
+    {
+      "SystemAlertId": "88abfd39-c6d7-dab4-b7d6-913c5c64e2c3",
+      "AlertName": "Command run on a VM through Azure",
+      "AlertSeverity": "Medium",
+      "StartTime": "2026-12-31 09:42:00.342846+00:00",
+      "EndTime": "2026-12-31 09:42:00.342846+00:00",
+      "Tactics": "Execution",
+      "Techniques": "[\"T1651\"]",
+      "Entities": "[{\"$id\":\"3\",\"Name\":\"user1\",\"UPNSuffix\":\"example.com\",\"IsDomainJoined\":true,\"DisplayName\":\"user1@example.com\",\"Type\":\"account\",\"UserPrincipalName\":\"user1@example.com\",\"AccountName\":\"user1\"},{\"$id\":\"4\",\"Address\":\"203.0.113.1\",\"Type\":\"ip\"},{\"$id\":\"5\",\"ResourceId\":\"/subscriptions/00000000-0000-0000-0000-000000000001/resourcegroups/rg-sentinel-lab/providers/microsoft.compute/virtualmachines/vm-win-lab\",\"Type\":\"azure-resource\"}]",
+      "RuleId": "[\"d127f754-6a73-483b-8875-319d2c9f50f0\"]"
+    },
+    {
+      "SystemAlertId": "dff1ab93-f4ee-7fef-f3cb-1391e78605f9",
+      "AlertName": "Encoded PowerShell command",
+      "AlertSeverity": "Medium",
+      "StartTime": "2026-12-31 09:39:34.368025+00:00",
+      "EndTime": "2026-12-31 09:39:34.368025+00:00",
+      "Tactics": "Execution",
+      "Techniques": "[\"T1059\"]",
+      "Entities": "[{\"$id\":\"3\",\"HostName\":\"vm-win-lab\",\"NetBiosName\":\"vm-win-lab\",\"Type\":\"host\"},{\"$id\":\"4\",\"Name\":\"vm-win-lab$\",\"NTDomain\":\"WORKGROUP\",\"IsDomainJoined\":true,\"DisplayName\":\"WORKGROUP\\\\vm-win-lab$\",\"Type\":\"account\",\"AccountName\":\"vm-win-lab$\"}]",
+      "RuleId": "[\"bae709e6-9cbd-4f8f-9f6e-0139004da8e6\"]"
+    },
+    {
+      "SystemAlertId": "c8f964bf-72ec-5d2e-4e8d-443c2ea381dc",
+      "AlertName": "New Windows service installed",
+      "AlertSeverity": "Medium",
+      "StartTime": "2026-12-31 09:44:51.827967+00:00",
+      "EndTime": "2026-12-31 09:44:51.827967+00:00",
+      "Tactics": "Persistence, PrivilegeEscalation",
+      "Techniques": "[\"T1543\"]",
+      "Entities": "[{\"$id\":\"3\",\"HostName\":\"vm-win-lab\",\"NetBiosName\":\"vm-win-lab\",\"Type\":\"host\"}]",
+      "RuleId": "[\"19f8f21f-1233-4c35-9c23-817f51f30387\"]"
+    },
+    {
+      "SystemAlertId": "5f23d39c-6687-c262-18bb-4445ded44851",
+      "AlertName": "Many failed logins, then a success",
+      "AlertSeverity": "High",
+      "StartTime": "2026-12-31 09:37:08.007780+00:00",
+      "EndTime": "2026-12-31 09:37:08.007780+00:00",
+      "Tactics": "CredentialAccess",
+      "Techniques": "[\"T1110\"]",
+      "Entities": "[{\"$id\":\"3\",\"HostName\":\"vm-win-lab\",\"NetBiosName\":\"vm-win-lab\",\"Type\":\"host\"},{\"$id\":\"4\",\"Name\":\"svc-report\",\"IsDomainJoined\":false,\"Type\":\"account\",\"AccountName\":\"svc-report\"}]",
+      "RuleId": "[\"b3fc4b6a-7c59-4c6d-852a-3612d654a8f5\"]"
+    },
+    {
+      "SystemAlertId": "3c4e6459-9fff-e03d-ad8b-178ae4cf121f",
+      "AlertName": "New account added to administrators",
+      "AlertSeverity": "High",
+      "StartTime": "2026-12-31 09:42:10.636632+00:00",
+      "EndTime": "2026-12-31 09:42:10.636632+00:00",
+      "Tactics": "Persistence, PrivilegeEscalation",
+      "Techniques": "[\"T1098\",\"T1136\"]",
+      "Entities": "[{\"$id\":\"3\",\"HostName\":\"vm-win-lab\",\"NetBiosName\":\"vm-win-lab\",\"Type\":\"host\"},{\"$id\":\"4\",\"Name\":\"T1136.001_Admin\",\"IsDomainJoined\":false,\"Type\":\"account\",\"AccountName\":\"T1136.001_Admin\"}]",
+      "RuleId": "[\"a96e0d65-ab5d-474a-a7f6-a47afcdb0083\"]"
+    },
+    {
+      "SystemAlertId": "1bebb9c1-b2d7-dc62-4d2e-44be28557eb9",
+      "AlertName": "Command run on a VM through Azure",
+      "AlertSeverity": "Medium",
+      "StartTime": "2026-12-31 09:36:55.336591+00:00",
+      "EndTime": "2026-12-31 09:36:55.336591+00:00",
+      "Tactics": "Execution",
+      "Techniques": "[\"T1651\"]",
+      "Entities": "[{\"$id\":\"3\",\"Name\":\"user1\",\"UPNSuffix\":\"example.com\",\"IsDomainJoined\":true,\"DisplayName\":\"user1@example.com\",\"Type\":\"account\",\"UserPrincipalName\":\"user1@example.com\",\"AccountName\":\"user1\"},{\"$id\":\"4\",\"Address\":\"203.0.113.1\",\"Type\":\"ip\"},{\"$id\":\"5\",\"ResourceId\":\"/subscriptions/00000000-0000-0000-0000-000000000001/resourcegroups/rg-sentinel-lab/providers/microsoft.compute/virtualmachines/vm-win-lab\",\"Type\":\"azure-resource\"}]",
+      "RuleId": "[\"d127f754-6a73-483b-8875-319d2c9f50f0\"]"
+    },
+    {
+      "SystemAlertId": "ac53da73-7627-911b-749f-1a8de843cbf6",
+      "AlertName": "Command run on a VM through Azure",
+      "AlertSeverity": "Medium",
+      "StartTime": "2026-12-31 09:36:55.336591+00:00",
+      "EndTime": "2026-12-31 09:36:55.336591+00:00",
+      "Tactics": "Execution",
+      "Techniques": "[\"T1651\"]",
+      "Entities": "[{\"$id\":\"3\",\"Name\":\"user1\",\"UPNSuffix\":\"example.com\",\"IsDomainJoined\":true,\"DisplayName\":\"user1@example.com\",\"Type\":\"account\",\"UserPrincipalName\":\"user1@example.com\",\"AccountName\":\"user1\"},{\"$id\":\"4\",\"Address\":\"203.0.113.1\",\"Type\":\"ip\"},{\"$id\":\"5\",\"ResourceId\":\"/subscriptions/00000000-0000-0000-0000-000000000001/resourcegroups/rg-sentinel-lab/providers/microsoft.compute/virtualmachines/vm-win-lab\",\"Type\":\"azure-resource\"}]",
+      "RuleId": "[\"d127f754-6a73-483b-8875-319d2c9f50f0\"]"
+    },
+    {
+      "SystemAlertId": "5c6aa4ef-5274-1ab4-274e-0151475b861c",
+      "AlertName": "Owner role granted in Azure",
+      "AlertSeverity": "High",
+      "StartTime": "2026-12-25 11:06:13.607728+00:00",
+      "EndTime": "2026-12-25 11:06:13.607728+00:00",
+      "Tactics": "Persistence, PrivilegeEscalation",
+      "Techniques": "[\"T1098\"]",
+      "Entities": "[{\"$id\":\"3\",\"Name\":\"user1\",\"UPNSuffix\":\"example.com\",\"IsDomainJoined\":true,\"DisplayName\":\"user1@example.com\",\"Type\":\"account\",\"UserPrincipalName\":\"user1@example.com\",\"AccountName\":\"user1\"},{\"$id\":\"4\",\"ResourceId\":\"/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-sentinel-lab/providers/Microsoft.Authorization/roleAssignments/42dc2695-5024-429b-b679-46c91808a0fd\",\"Type\":\"azure-resource\"}]",
+      "RuleId": "[\"9aa78ecf-caa5-4b1a-b0ed-15843bff4c61\"]"
+    },
+    {
+      "SystemAlertId": "699044ca-aca1-0c82-2a6b-39203245bfee",
+      "AlertName": "Firewall rule opened to the internet",
+      "AlertSeverity": "Medium",
+      "StartTime": "2026-12-25 11:06:27.200381+00:00",
+      "EndTime": "2026-12-25 11:06:27.200381+00:00",
+      "Tactics": "DefenseEvasion",
+      "Techniques": "[\"T1562\"]",
+      "Entities": "[{\"$id\":\"3\",\"Name\":\"user1\",\"UPNSuffix\":\"example.com\",\"IsDomainJoined\":true,\"DisplayName\":\"user1@example.com\",\"Type\":\"account\",\"UserPrincipalName\":\"user1@example.com\",\"AccountName\":\"user1\"},{\"$id\":\"4\",\"ResourceId\":\"/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-sentinel-lab/providers/Microsoft.Network/networkSecurityGroups/nsg-open-test/securityRules/allow-rdp-from-anywhere\",\"Type\":\"azure-resource\"}]",
+      "RuleId": "[\"e9cdf836-620c-447c-9373-1b0e09736a4c\"]"
+    },
+    {
+      "SystemAlertId": "7ff41cdd-c242-7ac7-37d5-d5bf259e4df0",
+      "AlertName": "Owner role granted in Azure",
+      "AlertSeverity": "High",
+      "StartTime": "2026-12-25 11:06:13.607728+00:00",
+      "EndTime": "2026-12-25 11:06:13.607728+00:00",
+      "Tactics": "Persistence, PrivilegeEscalation",
+      "Techniques": "[\"T1098\"]",
+      "Entities": "[{\"$id\":\"3\",\"Name\":\"user1\",\"UPNSuffix\":\"example.com\",\"IsDomainJoined\":true,\"DisplayName\":\"user1@example.com\",\"Type\":\"account\",\"UserPrincipalName\":\"user1@example.com\",\"AccountName\":\"user1\"},{\"$id\":\"4\",\"ResourceId\":\"/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-sentinel-lab/providers/Microsoft.Authorization/roleAssignments/42dc2695-5024-429b-b679-46c91808a0fd\",\"Type\":\"azure-resource\"}]",
+      "RuleId": "[\"9aa78ecf-caa5-4b1a-b0ed-15843bff4c61\"]"
+    },
+    {
+      "SystemAlertId": "a8b0cf1b-db5f-af0c-3cc8-b6ffe950a838",
+      "AlertName": "Firewall rule opened to the internet",
+      "AlertSeverity": "Medium",
+      "StartTime": "2026-12-25 11:06:27.200381+00:00",
+      "EndTime": "2026-12-25 11:06:27.200381+00:00",
+      "Tactics": "DefenseEvasion",
+      "Techniques": "[\"T1562\"]",
+      "Entities": "[{\"$id\":\"3\",\"Name\":\"user1\",\"UPNSuffix\":\"example.com\",\"IsDomainJoined\":true,\"DisplayName\":\"user1@example.com\",\"Type\":\"account\",\"UserPrincipalName\":\"user1@example.com\",\"AccountName\":\"user1\"},{\"$id\":\"4\",\"ResourceId\":\"/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-sentinel-lab/providers/Microsoft.Network/networkSecurityGroups/nsg-open-test/securityRules/allow-rdp-from-anywhere\",\"Type\":\"azure-resource\"}]",
+      "RuleId": "[\"e9cdf836-620c-447c-9373-1b0e09736a4c\"]"
+    },
+    {
+      "SystemAlertId": "322082e2-dedf-bc6c-131b-411777423e97",
+      "AlertName": "Firewall rule opened to the internet",
+      "AlertSeverity": "Medium",
+      "StartTime": "2026-12-25 11:20:22.056042+00:00",
+      "EndTime": "2026-12-25 11:20:22.056042+00:00",
+      "Tactics": "DefenseEvasion",
+      "Techniques": "[\"T1562\"]",
+      "Entities": "[{\"$id\":\"3\",\"Name\":\"user1\",\"UPNSuffix\":\"example.com\",\"IsDomainJoined\":true,\"DisplayName\":\"user1@example.com\",\"Type\":\"account\",\"UserPrincipalName\":\"user1@example.com\",\"AccountName\":\"user1\"},{\"$id\":\"4\",\"ResourceId\":\"/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-sentinel-lab/providers/Microsoft.Network/networkSecurityGroups/nsg-open-test/securityRules/allow-rdp-from-anywhere\",\"Type\":\"azure-resource\"}]",
+      "RuleId": "[\"e9cdf836-620c-447c-9373-1b0e09736a4c\"]"
+    },
+    {
+      "SystemAlertId": "16ddd521-3b49-9823-9f0b-a420b4b0b9f5",
+      "AlertName": "Owner role granted in Azure",
+      "AlertSeverity": "High",
+      "StartTime": "2026-12-25 11:20:09.029592+00:00",
+      "EndTime": "2026-12-25 11:20:09.029592+00:00",
+      "Tactics": "Persistence, PrivilegeEscalation",
+      "Techniques": "[\"T1098\"]",
+      "Entities": "[{\"$id\":\"3\",\"Name\":\"user1\",\"UPNSuffix\":\"example.com\",\"IsDomainJoined\":true,\"DisplayName\":\"user1@example.com\",\"Type\":\"account\",\"UserPrincipalName\":\"user1@example.com\",\"AccountName\":\"user1\"},{\"$id\":\"4\",\"ResourceId\":\"/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-sentinel-lab/providers/Microsoft.Authorization/roleAssignments/a3f61174-9280-4d9b-924c-0c633ff05786\",\"Type\":\"azure-resource\"}]",
+      "RuleId": "[\"9aa78ecf-caa5-4b1a-b0ed-15843bff4c61\"]"
+    },
+    {
+      "SystemAlertId": "cacd362f-c645-6954-5665-7aa52fd543c5",
+      "AlertName": "Firewall rule opened to the internet",
+      "AlertSeverity": "Medium",
+      "StartTime": "2026-12-25 11:20:22.056042+00:00",
+      "EndTime": "2026-12-25 11:20:22.056042+00:00",
+      "Tactics": "DefenseEvasion",
+      "Techniques": "[\"T1562\"]",
+      "Entities": "[{\"$id\":\"3\",\"Name\":\"user1\",\"UPNSuffix\":\"example.com\",\"IsDomainJoined\":true,\"DisplayName\":\"user1@example.com\",\"Type\":\"account\",\"UserPrincipalName\":\"user1@example.com\",\"AccountName\":\"user1\"},{\"$id\":\"4\",\"ResourceId\":\"/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-sentinel-lab/providers/Microsoft.Network/networkSecurityGroups/nsg-open-test/securityRules/allow-rdp-from-anywhere\",\"Type\":\"azure-resource\"}]",
+      "RuleId": "[\"e9cdf836-620c-447c-9373-1b0e09736a4c\"]"
+    },
+    {
+      "SystemAlertId": "b1c8b76a-2ab0-8c4f-0b78-a6018ec9b743",
+      "AlertName": "Owner role granted in Azure",
+      "AlertSeverity": "High",
+      "StartTime": "2026-12-25 11:20:09.029592+00:00",
+      "EndTime": "2026-12-25 11:20:09.029592+00:00",
+      "Tactics": "Persistence, PrivilegeEscalation",
+      "Techniques": "[\"T1098\"]",
+      "Entities": "[{\"$id\":\"3\",\"Name\":\"user1\",\"UPNSuffix\":\"example.com\",\"IsDomainJoined\":true,\"DisplayName\":\"user1@example.com\",\"Type\":\"account\",\"UserPrincipalName\":\"user1@example.com\",\"AccountName\":\"user1\"},{\"$id\":\"4\",\"ResourceId\":\"/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-sentinel-lab/providers/Microsoft.Authorization/roleAssignments/a3f61174-9280-4d9b-924c-0c633ff05786\",\"Type\":\"azure-resource\"}]",
+      "RuleId": "[\"9aa78ecf-caa5-4b1a-b0ed-15843bff4c61\"]"
+    },
+    {
+      "SystemAlertId": "10141432-df4a-db20-2be8-70e060ab6059",
+      "AlertName": "Many failed logins, then a success",
+      "AlertSeverity": "High",
+      "StartTime": "2026-12-28 10:09:52.027310+00:00",
+      "EndTime": "2026-12-28 10:09:52.027310+00:00",
+      "Tactics": "CredentialAccess",
+      "Techniques": "[\"T1110\"]",
+      "Entities": "[{\"$id\":\"3\",\"HostName\":\"vm-win-lab\",\"NetBiosName\":\"vm-win-lab\",\"Type\":\"host\"},{\"$id\":\"4\",\"Name\":\"svc-report\",\"IsDomainJoined\":false,\"Type\":\"account\",\"AccountName\":\"svc-report\"}]",
+      "RuleId": "[\"b3fc4b6a-7c59-4c6d-852a-3612d654a8f5\"]"
+    },
+    {
+      "SystemAlertId": "f08d3fb4-23b3-2237-7eaf-43e510d1b24c",
+      "AlertName": "New account added to administrators",
+      "AlertSeverity": "High",
+      "StartTime": "2026-12-28 09:31:58.256284+00:00",
+      "EndTime": "2026-12-28 10:31:58.256284+00:00",
+      "Tactics": "Persistence, PrivilegeEscalation",
+      "Techniques": "[\"T1098\",\"T1136\"]",
+      "Entities": "[{\"$id\":\"3\",\"HostName\":\"vm-win-lab\",\"NetBiosName\":\"vm-win-lab\",\"Type\":\"host\"},{\"$id\":\"4\",\"Name\":\"T1136.001_Admin\",\"IsDomainJoined\":false,\"Type\":\"account\",\"AccountName\":\"T1136.001_Admin\"}]",
+      "RuleId": "[\"a96e0d65-ab5d-474a-a7f6-a47afcdb0083\"]"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+name: checks
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+env:
+  GITLEAKS_VERSION: 8.30.1
+  GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Tests
+        run: |
+          pip install -r requirements-dev.txt
+          pip install -e .
+          pytest -v
+
+      - name: The CLI works on the saved incidents, with no Azure access
+        run: |
+          triage list --from-file tests/fixtures/incidents.json --hours 2160
+          triage show --from-file tests/fixtures/incidents.json "$(python -c "import json; print(json.load(open('tests/fixtures/incidents.json'))['incidents'][0]['IncidentNumber'])")"
+
+      - name: Saved incidents hold no personal or tenant details
+        run: python scripts/check_fixtures.py tests/fixtures/*.json
+
+      - name: Static analysis
+        if: ${{ !cancelled() }}
+        run: bandit -r incident_triage -q
+
+      - name: Dependency audit
+        if: ${{ !cancelled() }}
+        run: pip-audit -r requirements.txt
+
+      - name: Secrets scan
+        if: ${{ !cancelled() }}
+        run: |
+          curl -sSfL -o gitleaks.tar.gz "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          echo "${GITLEAKS_SHA256}  gitleaks.tar.gz" | sha256sum -c -
+          tar -xzf gitleaks.tar.gz gitleaks
+          ./gitleaks git --redact --no-banner .

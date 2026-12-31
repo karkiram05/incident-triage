@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=80"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "incident-triage"
+dynamic = ["version"]
+description = "Collects the evidence behind a Microsoft Sentinel incident so an analyst can decide faster"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "Ram Karki" }]
+dependencies = [
+    "azure-identity>=1.27",
+    "azure-monitor-query>=2.0",
+]
+
+[project.scripts]
+triage = "incident_triage.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["incident_triage*"]
+
+[tool.setuptools.dynamic]
+version = { attr = "incident_triage.__version__" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
