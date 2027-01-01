@@ -1,7 +1,8 @@
 """Mask personal and tenant details before rows are saved or shared.
 
 Applied by `triage export`, so saved incidents can go into a repository: email
-addresses, public IP addresses and Azure tenant or subscription IDs are
+addresses, public IP addresses, passwords typed into `net user`, and Azure
+tenant or subscription IDs are
 replaced by stable placeholders, the same value always getting the same one.
 Private (RFC 1918) addresses and lab names are kept, because they are the
 evidence.
@@ -18,6 +19,15 @@ SUBSCRIPTION = re.compile(r"(?i)(/subscriptions/)([0-9a-f-]{36})")
 TENANT = re.compile(r"(?i)((?:Aad)?TenantId[^0-9a-z]{1,6})([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})")
 
 
+NET_USER_PASSWORD = re.compile(
+    r'(?i)(\bnet1?(?:\.exe)?"?\s+user\s+(?:/add\s+)?(?:"[^"]+"|[^\s"/]+)\s+)(?![/>&|<])("[^"]*"|\S+)')
+
+
+def hide_passwords(command: str) -> str:
+    """`net user name password` puts the password into the process log. Keep it out of reports."""
+    return NET_USER_PASSWORD.sub(lambda m: m.group(1) + "<password hidden>", command)
+
+
 class Redactor:
     def __init__(self):
         self.emails: dict[str, str] = {}
@@ -25,6 +35,7 @@ class Redactor:
         self.guids: dict[str, str] = {}
 
     def text(self, value: str) -> str:
+        value = hide_passwords(value)
         value = EMAIL.sub(self._email, value)
         value = self._parts(value)
         value = IPV4.sub(self._ip, value)
@@ -33,6 +44,7 @@ class Redactor:
         return value
 
     def rows(self, rows: list[dict]) -> list[dict]:
+        rows = _walk(rows)
         for row in rows:
             for account in _accounts(row.get("Entities")):
                 name, suffix = account.get("Name"), account.get("UPNSuffix")
@@ -83,3 +95,20 @@ def _accounts(raw) -> list[dict]:
     if not isinstance(items, list):
         return []
     return [i for i in items if isinstance(i, dict) and str(i.get("Type", "")).lower() == "account"]
+
+
+def _walk(value):
+    """Hide passwords in every string, including JSON held inside a string (SecurityAlert.Entities)."""
+    if isinstance(value, dict):
+        return {k: _walk(v) for k, v in value.items()}
+    if isinstance(value, list):
+        return [_walk(v) for v in value]
+    if isinstance(value, str):
+        text = value.strip()
+        if text[:1] in "[{" and text[-1:] in "]}":
+            try:
+                return json.dumps(_walk(json.loads(text)), separators=(",", ":"), ensure_ascii=False)
+            except json.JSONDecodeError:
+                pass
+        return hide_passwords(value)
+    return value

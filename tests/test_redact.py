@@ -1,3 +1,5 @@
+import json
+
 from incident_triage.redact import Redactor
 
 
@@ -42,3 +44,17 @@ def test_masking_the_local_part_leaves_longer_words_alone():
     r = Redactor()
     out = r.text("ram@uni.example.org ram rampage")
     assert out == "user1@example.com user1 rampage"
+
+
+def test_net_user_passwords_are_masked_once():
+    r = Redactor()
+    once = r.text('net user /add "lab" "Secret1" & net user svc Passw0rd /add')
+    assert once == 'net user /add "lab" <password hidden> & net user svc <password hidden> /add'
+    assert r.text(once) == once
+
+
+def test_passwords_inside_json_strings_are_masked():
+    rows = [{"CommandLine": 'net user /add "lab" "Secret1"',
+             "Entities": '[{"Type":"process","CommandLine":"net user /add \\"lab\\" \\"Secret1\\""}]'}]
+    out = Redactor().rows(rows)
+    assert "Secret1" not in json.dumps(out)

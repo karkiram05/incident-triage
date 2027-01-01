@@ -38,8 +38,31 @@ SecurityAlert
 """
 
 
+MARKER = re.compile(r"\s*// triage:(\S+) (.+) (\S+Z) (\S+Z)\s*\n")
+
+
+def context_key(query: str) -> str | None:
+    """Context queries start with `// triage:<name> <value> <start> <end>`, which names their saved rows."""
+    match = MARKER.match(query)
+    return "|".join(match.groups()) if match else None
+
+
 class Source(Protocol):
     def run(self, query: str, days: int) -> list[dict]: ...
+
+
+class Recorder:
+    """Passes queries through and keeps the context rows, so `triage export --context` can save them."""
+
+    def __init__(self, source):
+        self.source, self.context = source, {}
+
+    def run(self, query: str, days: int) -> list[dict]:
+        rows = self.source.run(query, days)
+        key = context_key(query)
+        if key:
+            self.context[key] = rows
+        return rows
 
 
 class SentinelSource:
@@ -74,8 +97,16 @@ class FileSource:
         data = json.loads(Path(path).read_text())
         self.incidents = data["incidents"]
         self.alerts = data["alerts"]
+        self.context = data.get("context", {})
 
     def run(self, query: str, days: int) -> list[dict]:
+        key = context_key(query)
+        if key:
+            if key in self.context:
+                return self.context[key]
+            # A window that ran up to "now" ended at the export time, which a replay cannot know.
+            start = key.rsplit("|", 1)[0] + "|"
+            return next((rows for saved, rows in self.context.items() if saved.startswith(start)), [])
         if query.lstrip().startswith("SecurityIncident"):
             match = re.search(r"IncidentNumber == (\d+)", query)
             if match:

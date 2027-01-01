@@ -7,12 +7,15 @@ import sys
 from pathlib import Path
 
 from incident_triage import __version__
+from incident_triage import context as ctx
+from incident_triage.enrich import Cache, enrich
 from incident_triage.evidence import collect
 from incident_triage.redact import Redactor
 from incident_triage.sentinel import (
     ALERTS_QUERY,
     INCIDENTS_QUERY,
     FileSource,
+    Recorder,
     SentinelSource,
     get_incident,
     list_incidents,
@@ -52,7 +55,11 @@ def cmd_show(args) -> int:
     incident = get_incident(_source(args), args.number, days=args.days)
     evidence = collect(incident)
     if args.json:
-        text = json.dumps(evidence.to_dict(), indent=2)
+        data = evidence.to_dict()
+        if args.enrich:
+            from dataclasses import asdict
+            data["lookups"] = [asdict(x) for x in enrich(evidence, cache=None if args.no_cache else Cache())]
+        text = json.dumps(data, indent=2)
         print(Redactor().text(text) if args.mask else text)
         return 0
     lines = [
@@ -79,9 +86,65 @@ def cmd_show(args) -> int:
         lines.append(f"{label + ':':<17}{values[0] if values else '-'}")
         for value in values[1:]:
             lines.append(f"{'':<17}{value}")
+    if args.enrich:
+        lookups = enrich(evidence, cache=None if args.no_cache else Cache())
+        lines += ["", "Lookups:" if lookups else "Lookups:        nothing to look up (no public IP or file hash)"]
+        for lookup in lookups:
+            lines.append(f"  [{lookup.verdict}] {lookup.provider} {lookup.kind} {lookup.value}")
+            lines.append(f"      {lookup.summary}")
     text = "\n".join(lines)
     print(Redactor().text(text) if args.mask else text)
     return 0
+
+
+def cmd_context(args) -> int:
+    source = _source(args)
+    incident = get_incident(source, args.number, days=args.days)
+    evidence = collect(incident)
+    found = ctx.gather(source, evidence, hours=args.hours)
+    lines = [f"Incident {evidence.incident}: {evidence.title}",
+             f"Window:   {_time(found.start)} to {_time(found.end)} ({args.hours} hours around the activity)", ""]
+    for note in ctx.gaps(found):
+        lines.append(f"Warning:  {note}")
+    for r in found.received:
+        lines.append(f"Received: {r.host}: {r.events} events since the window opened, last event {_time(r.last_event)}, "
+                     f"last received {_time(r.last_received)}")
+    for host, rows in found.host_events.items():
+        lines += ["", f"Security log on {host}, by event:"]
+        for r in rows[:12]:
+            lines.append(f"  {int(r['Count']):>6}  {r['Activity']}")
+        if len(rows) > 12:
+            lines.append(f"  ... {len(rows) - 12} more event types")
+    if found.timeline:
+        lines += ["", "Notable events, in order:"]
+        for r in found.timeline:
+            who = r.get("Account") or ""
+            extra = f" from {r['IpAddress']}" if r.get("IpAddress") not in (None, "", "-", "127.0.0.1", "::1") else ""
+            logon = f" (type {r['LogonType']})" if r.get("LogonType") not in (None, "") and int(r["EventID"]) in (4624, 4625) else ""
+            lines.append(f"  {_time(_dt(r['TimeGenerated']))}  {r['EventID']}  {r['What']}: {who}{logon}{extra}")
+    if found.processes:
+        lines += ["", "Programs started by a shell:"]
+        for r in found.processes:
+            command = ctx.hide_passwords(r.get("CommandLine") or r.get("NewProcessName") or "")[:160]
+            lines.append(f"  {_time(_dt(r['TimeGenerated']))}  {command}")
+    for account, rows in found.account_events.items():
+        lines += ["", f"Account {account} in the Security log:"]
+        for r in rows or [{"Count": 0, "Activity": "nothing in this window", "Computer": "-"}]:
+            lines.append(f"  {int(r['Count']):>6}  {r['Activity']} on {r['Computer']}")
+    for account, rows in found.azure.items():
+        lines += ["", f"Azure operations by {account}:"]
+        for r in rows or [{"Count": 0, "OperationNameValue": "nothing in this window", "ActivityStatusValue": ""}]:
+            lines.append(f"  {int(r['Count']):>6}  {r['OperationNameValue'].lower()} {r['ActivityStatusValue']}".rstrip())
+    for note in found.skipped:
+        lines.append(f"Skipped:  {note}")
+    text = "\n".join(lines)
+    print(Redactor().text(text) if args.mask else text)
+    return 0
+
+
+def _dt(value):
+    from incident_triage.sentinel import _time as parse
+    return parse(value)
 
 
 def cmd_export(args) -> int:
@@ -97,6 +160,12 @@ def cmd_export(args) -> int:
         alerts = source.run(ALERTS_QUERY.format(ids=quoted), days=args.hours // 24 + 1)
     redactor = Redactor()
     data = {"incidents": redactor.rows(incidents), "alerts": redactor.rows(alerts)}
+    if args.context:
+        recorder = Recorder(source)
+        for row in incidents:
+            evidence = collect(get_incident(recorder, int(row["IncidentNumber"]), days=args.hours // 24 + 1))
+            ctx.gather(recorder, evidence)
+        data["context"] = {redactor.text(key): redactor.rows(rows) for key, rows in recorder.context.items()}
     out = Path(args.out)
     if out.exists() and not args.force:
         raise SystemExit(f"{out} exists. Use --force to replace it.")
@@ -125,12 +194,22 @@ def main(argv=None) -> int:
     p.add_argument("--days", type=int, default=30, help="how far back to look for it")
     p.add_argument("--json", action="store_true")
     p.add_argument("--mask", action="store_true", help="mask emails, public IPs and tenant IDs, for screenshots")
+    p.add_argument("--enrich", action="store_true", help="look up public IPs and file hashes (see README for keys)")
+    p.add_argument("--no-cache", action="store_true", help="ignore lookups saved in the last 24 hours")
     p.set_defaults(func=cmd_show)
+
+    p = sub.add_parser("context", parents=[common], help="what else happened on the same hosts and accounts")
+    p.add_argument("number", type=int)
+    p.add_argument("--hours", type=int, default=24, help="size of the window around the activity")
+    p.add_argument("--days", type=int, default=30, help="how far back to look for the incident")
+    p.add_argument("--mask", action="store_true")
+    p.set_defaults(func=cmd_context)
 
     p = sub.add_parser("export", parents=[common], help="save incidents and their alerts, masked, for tests")
     p.add_argument("out")
     p.add_argument("--hours", type=int, default=24)
     p.add_argument("--number", type=int, action="append", help="only this incident; repeat for more")
+    p.add_argument("--context", action="store_true", help="also save the 24-hour context of each incident")
     p.add_argument("--force", action="store_true")
     p.set_defaults(func=cmd_export)
 
@@ -140,6 +219,9 @@ def main(argv=None) -> int:
     except (LookupError, ValueError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
+    except BrokenPipeError:
+        os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
+        return 0
 
 
 if __name__ == "__main__":

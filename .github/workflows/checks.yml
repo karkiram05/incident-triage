@@ -40,6 +40,8 @@ jobs:
         run: |
           triage list --from-file tests/fixtures/incidents.json --hours 2160
           triage show --from-file tests/fixtures/incidents.json "$(python -c "import json; print(json.load(open('tests/fixtures/incidents.json'))['incidents'][0]['IncidentNumber'])")"
+          triage show --from-file tests/fixtures/incidents-context.json 19 --enrich --no-cache
+          triage context --from-file tests/fixtures/incidents-context.json 14
 
       - name: Saved incidents hold no personal or tenant details
         run: python scripts/check_fixtures.py tests/fixtures/*.json
