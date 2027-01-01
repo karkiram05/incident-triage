@@ -125,7 +125,7 @@ class CirclHashlookup(Provider):
         sources = ", ".join(sorted({str(s) for s in _as_list(body.get("source"))})) or "known-file lists"
         summary = f"Known file{f' {name}' if name else ''} ({sources}"
         summary += f", trust {trust})" if trust is not None else ")"
-        return Lookup(self.name, kind, value, "known-good", summary, link,
+        return Lookup(self.name, kind, value, "known-file", summary, link,
                       {"file_name": name, "trust": trust, "source": sources})
 
 
