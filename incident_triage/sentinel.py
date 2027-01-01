@@ -38,6 +38,15 @@ SecurityAlert
 """
 
 
+MARKER = re.compile(r"\s*// triage:(\S+) (.+) (\S+Z) (\S+Z)\s*\n")
+
+
+def context_key(query: str) -> str | None:
+    """Context queries start with `// triage:<name> <value> <start> <end>`, which names their saved rows."""
+    match = MARKER.match(query)
+    return "|".join(match.groups()) if match else None
+
+
 class Source(Protocol):
     def run(self, query: str, days: int) -> list[dict]: ...
 
@@ -50,9 +59,9 @@ class Recorder:
 
     def run(self, query: str, days: int) -> list[dict]:
         rows = self.source.run(query, days)
-        marker = re.match(r"\s*// triage:(\S+) (.+)", query)
-        if marker:
-            self.context[f"{marker.group(1)}|{marker.group(2).strip()}"] = rows
+        key = context_key(query)
+        if key:
+            self.context[key] = rows
         return rows
 
 
@@ -91,9 +100,9 @@ class FileSource:
         self.context = data.get("context", {})
 
     def run(self, query: str, days: int) -> list[dict]:
-        marker = re.match(r"\s*// triage:(\S+) (.+)", query)
-        if marker:
-            return self.context.get(f"{marker.group(1)}|{marker.group(2).strip()}", [])
+        key = context_key(query)
+        if key:
+            return self.context.get(key, [])
         if query.lstrip().startswith("SecurityIncident"):
             match = re.search(r"IncidentNumber == (\d+)", query)
             if match:

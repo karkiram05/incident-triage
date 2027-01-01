@@ -5,6 +5,7 @@ import re
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 
+from incident_triage.redact import hide_passwords  # noqa: F401  (used by the CLI through this module)
 from incident_triage.sentinel import _time
 
 HOST = re.compile(r"^[A-Za-z0-9][A-Za-z0-9.-]{0,254}$")
@@ -26,20 +27,20 @@ NOTABLE = {
 }
 
 QUERIES = {
-    "received": """// triage:received {value}
+    "received": """// triage:received {value} {start} {end}
 union SecurityEvent, Event
 | where TimeGenerated between (datetime({start}) .. datetime({end}))
 | where Computer =~ @"{value}"
 | summarize LastEvent = max(TimeGenerated), LastReceived = max(ingestion_time()), Events = count()
 """,
-    "host_events": """// triage:host_events {value}
+    "host_events": """// triage:host_events {value} {start} {end}
 SecurityEvent
 | where TimeGenerated between (datetime({start}) .. datetime({end}))
 | where Computer =~ @"{value}"
 | summarize Count = count(), First = min(TimeGenerated), Last = max(TimeGenerated) by EventID, Activity
 | order by Count desc
 """,
-    "host_notable": """// triage:host_notable {value}
+    "host_notable": """// triage:host_notable {value} {start} {end}
 SecurityEvent
 | where TimeGenerated between (datetime({start}) .. datetime({end}))
 | where Computer =~ @"{value}"
@@ -51,7 +52,7 @@ SecurityEvent
 | order by TimeGenerated asc
 | take 200
 """,
-    "host_processes": """// triage:host_processes {value}
+    "host_processes": """// triage:host_processes {value} {start} {end}
 SecurityEvent
 | where TimeGenerated between (datetime({start}) .. datetime({end}))
 | where Computer =~ @"{value}" and EventID == 4688
@@ -61,14 +62,14 @@ SecurityEvent
 | order by TimeGenerated asc
 | take 100
 """,
-    "account_events": """// triage:account_events {value}
+    "account_events": """// triage:account_events {value} {start} {end}
 SecurityEvent
 | where TimeGenerated between (datetime({start}) .. datetime({end}))
 | where TargetUserName =~ @"{value}" or SubjectUserName =~ @"{value}"
 | summarize Count = count(), First = min(TimeGenerated), Last = max(TimeGenerated) by Computer, EventID, Activity
 | order by First asc
 """,
-    "account_azure": """// triage:account_azure {value}
+    "account_azure": """// triage:account_azure {value} {start} {end}
 AzureActivity
 | where TimeGenerated between (datetime({start}) .. datetime({end}))
 | where Caller =~ @"{value}"
@@ -119,15 +120,6 @@ def query(name: str, value: str, start: datetime, end: datetime) -> str:
         raise ValueError(f"refusing to put {value!r} into a query")
     return QUERIES[name].format(value=value, start=_iso(start), end=_iso(end),
                                 ids=", ".join(str(i) for i in NOTABLE))
-
-
-NET_USER_PASSWORD = re.compile(
-    r'(?i)(\bnet1?(?:\.exe)?"?\s+user\s+(?:/add\s+)?(?:"[^"]+"|[^\s"/]+)\s+)(?![/>&|])("[^"]*"|\S+)')
-
-
-def hide_passwords(command: str) -> str:
-    """`net user name password` puts the password into the process log. Keep it out of reports."""
-    return NET_USER_PASSWORD.sub(lambda m: m.group(1) + "<password hidden>", command)
 
 
 def short_account(value: str) -> str:

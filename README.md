@@ -5,7 +5,7 @@
 
 A Python tool that takes a Microsoft Sentinel incident, gathers the evidence behind it and, step by step, drafts a report for a human to approve. It reads; it never blocks, closes or deletes anything.
 
-It works on the incidents raised by my detection lab, [sentinel-detections](https://github.com/karkiram05/sentinel-detections). The [day 1 and 2 report](docs/report-day-1-2.md) shows what the first version found in eight real incidents.
+It works on the incidents raised by my detection lab, [sentinel-detections](https://github.com/karkiram05/sentinel-detections). The [day 1 and 2 report](docs/report-day-1-2.md) shows what the first version found in eight real incidents, and the [day 3 and 4 report](docs/report-day-3-4.md) what lookups and context added.
 
 ## The problem
 
@@ -45,7 +45,9 @@ Both outputs are from the live workspace on 31 December 2026 (`--mask` hides my 
 | --- | --- |
 | `triage list` | Incidents created in the last `--hours`, newest first |
 | `triage show <number>` | The evidence behind one incident: accounts, hosts, IP addresses, file hashes, Azure resources, processes, ATT&CK techniques, and how many alerts repeat |
-| `triage export <file>` | Saves incidents and their alerts with emails, public IPs and tenant or subscription IDs masked, so they can be used as test data |
+| `triage show <number> --enrich` | Adds lookups of public IPs and file hashes in CIRCL hashlookup, VirusTotal and AbuseIPDB |
+| `triage context <number>` | The 24 hours around the incident on the same computers and accounts: what the Security log holds, notable events in order, programs started by a shell, the accounts' activity and Azure operations, and a warning when the computer stopped sending logs |
+| `triage export <file>` | Saves incidents and their alerts with emails, public IPs and tenant or subscription IDs masked, so they can be used as test data. `--context` saves each incident's 24-hour context too |
 | `--from-file <file>` | Runs `list` or `show` on a saved export instead of Azure |
 | `--json`, `--mask` | Machine-readable output; masked output for screenshots |
 
@@ -63,6 +65,9 @@ flowchart LR
 
 - **Read only.** The tool runs KQL queries and nothing else. The Azure identity it uses needs only **Log Analytics Reader** (or Microsoft Sentinel Reader) on the workspace.
 - **No KQL injection.** Values put into a query are checked first: incident numbers must be integers, alert IDs must be GUIDs.
+- **Only the value leaves.** Lookups send an IP address or a hash, never a file, a command line or an account name. Private, local and reserved addresses are never sent. Keys come from `VT_API_KEY` and `ABUSEIPDB_API_KEY` and are never printed; results are cached for a day in `~/.cache/incident-triage`, outside the repo, so a rerun spends no quota.
+- **Silence is not innocence.** `triage context` checks when each computer last sent a log and says so when the window runs past it.
+- **Passwords stay out of reports.** A password typed into `net user` ends up in the process log; `triage context` hides it.
 - **Masked test data.** Tests run on real incidents from the lab, saved with `triage export`. CI fails if a saved file still holds an email, a public IP or a subscription ID.
 
 ## Roadmap
@@ -71,8 +76,8 @@ flowchart LR
 | --- | --- | --- |
 | 1 | Read incidents and alerts from Sentinel in Python | Done, 31 Dec |
 | 2 | Pull out account, computer, IP, file hash and time; save masked incidents for tests | Done, 31 Dec |
-| 3 | Look up IPs and hashes in VirusTotal and AbuseIPDB, keys kept out of Git | Next |
-| 4 | Query the 24 hours around the alert for the same account and computer | |
+| 3 | Map hashes in the Project 1 rules, then look up IPs and hashes in CIRCL, VirusTotal and AbuseIPDB, keys kept out of Git | Done, 1 Jan |
+| 4 | Query the 24 hours around the alert for the same account and computer | Done, 1 Jan |
 | 5 | Score the incident with written rules, a reason for every point | |
 | 6 | Write the Markdown report: timeline, evidence, unknowns, next step | |
 | 7 | AI summary that sees only the collected evidence, then attack it with a hidden instruction and fix it | |
@@ -85,7 +90,7 @@ Needs Python 3.11 or newer.
 
 ```bash
 pip install -r requirements-dev.txt && pip install -e .
-pytest                                                    # 39 tests, no Azure needed
+pytest                                                    # all tests, no Azure or network needed
 triage list --from-file tests/fixtures/incidents.json --hours 2160
 triage show --from-file tests/fixtures/incidents.json 12
 ```
@@ -97,6 +102,17 @@ export TRIAGE_WORKSPACE_ID=<Log Analytics workspace ID>
 triage list
 triage show <incident number>
 ```
+
+For lookups, create free accounts at [VirusTotal](https://www.virustotal.com/gui/join-us) and [AbuseIPDB](https://www.abuseipdb.com/register) and put the keys in the environment, not in a file in the repo:
+
+```bash
+export VT_API_KEY=...            # free: 4 lookups a minute, 500 a day
+export ABUSEIPDB_API_KEY=...     # free: 1,000 checks a day
+triage show <incident number> --enrich
+triage context <incident number>
+```
+
+CIRCL hashlookup needs no key. Without keys, the other two are listed as skipped.
 
 Never commit a raw export. `triage export` masks as it saves, and `python scripts/check_fixtures.py <file>` checks a file before it goes into Git.
 
