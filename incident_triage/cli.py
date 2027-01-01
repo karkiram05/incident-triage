@@ -125,7 +125,7 @@ def cmd_context(args) -> int:
     if found.processes:
         lines += ["", "Programs started by a shell:"]
         for r in found.processes:
-            command = (r.get("CommandLine") or r.get("NewProcessName") or "")[:160]
+            command = ctx.hide_passwords(r.get("CommandLine") or r.get("NewProcessName") or "")[:160]
             lines.append(f"  {_time(_dt(r['TimeGenerated']))}  {command}")
     for account, rows in found.account_events.items():
         lines += ["", f"Account {account} in the Security log:"]
@@ -219,6 +219,9 @@ def main(argv=None) -> int:
     except (LookupError, ValueError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
+    except BrokenPipeError:
+        sys.stderr.close()
+        return 0
 
 
 if __name__ == "__main__":

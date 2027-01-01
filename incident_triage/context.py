@@ -28,7 +28,7 @@ NOTABLE = {
 QUERIES = {
     "received": """// triage:received {value}
 union SecurityEvent, Event
-| where TimeGenerated > datetime({start})
+| where TimeGenerated between (datetime({start}) .. datetime({end}))
 | where Computer =~ @"{value}"
 | summarize LastEvent = max(TimeGenerated), LastReceived = max(ingestion_time()), Events = count()
 """,
@@ -44,10 +44,10 @@ SecurityEvent
 | where TimeGenerated between (datetime({start}) .. datetime({end}))
 | where Computer =~ @"{value}"
 | where EventID in ({ids})
-| where not(EventID in (4624, 4672) and (TargetUserName endswith "$" or SubjectUserName endswith "$"
-    or TargetUserName in~ ("SYSTEM", "LOCAL SERVICE", "NETWORK SERVICE", "DWM-1", "UMFD-0", "UMFD-1")))
-| project TimeGenerated, EventID, Account = iff(isnotempty(TargetUserName), TargetUserName, SubjectUserName),
-    By = SubjectUserName, IpAddress, LogonType
+| extend Account = iff(isnotempty(TargetUserName) and TargetUserName != "-", TargetUserName, SubjectUserName)
+| where not(EventID in (4624, 4648, 4672) and (Account endswith "$" or Account in~ ("SYSTEM", "LOCAL SERVICE",
+    "NETWORK SERVICE", "ANONYMOUS LOGON") or Account matches regex @"^(DWM|UMFD)-\\d+$"))
+| project TimeGenerated, EventID, Account, By = SubjectUserName, IpAddress, LogonType
 | order by TimeGenerated asc
 | take 200
 """,
@@ -119,6 +119,15 @@ def query(name: str, value: str, start: datetime, end: datetime) -> str:
         raise ValueError(f"refusing to put {value!r} into a query")
     return QUERIES[name].format(value=value, start=_iso(start), end=_iso(end),
                                 ids=", ".join(str(i) for i in NOTABLE))
+
+
+NET_USER_PASSWORD = re.compile(
+    r'(?i)(\bnet1?(?:\.exe)?"?\s+user\s+(?:/add\s+)?(?:"[^"]+"|[^\s"/]+)\s+)(?![/>&|])("[^"]*"|\S+)')
+
+
+def hide_passwords(command: str) -> str:
+    """`net user name password` puts the password into the process log. Keep it out of reports."""
+    return NET_USER_PASSWORD.sub(lambda m: m.group(1) + "<password hidden>", command)
 
 
 def short_account(value: str) -> str:
