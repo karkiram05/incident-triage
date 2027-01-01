@@ -102,7 +102,11 @@ class FileSource:
     def run(self, query: str, days: int) -> list[dict]:
         key = context_key(query)
         if key:
-            return self.context.get(key, [])
+            if key in self.context:
+                return self.context[key]
+            # A window that ran up to "now" ended at the export time, which a replay cannot know.
+            start = key.rsplit("|", 1)[0] + "|"
+            return next((rows for saved, rows in self.context.items() if saved.startswith(start)), [])
         if query.lstrip().startswith("SecurityIncident"):
             match = re.search(r"IncidentNumber == (\d+)", query)
             if match:

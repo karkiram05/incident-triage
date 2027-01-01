@@ -67,7 +67,7 @@ def get_json(url: str, headers: dict, timeout: float = 10) -> tuple[int, dict]:
         raise ValueError("lookups only use https")
     request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/json", **headers})
     try:
-        with urllib.request.urlopen(request, timeout=timeout) as response:  # nosec B310: https only, checked above
+        with urllib.request.urlopen(request, timeout=timeout) as response:  # nosec B310
             return response.status, json.loads(response.read(1_000_000) or b"{}")
     except urllib.error.HTTPError as exc:
         try:
