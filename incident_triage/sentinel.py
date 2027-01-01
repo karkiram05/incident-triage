@@ -42,6 +42,20 @@ class Source(Protocol):
     def run(self, query: str, days: int) -> list[dict]: ...
 
 
+class Recorder:
+    """Passes queries through and keeps the context rows, so `triage export --context` can save them."""
+
+    def __init__(self, source):
+        self.source, self.context = source, {}
+
+    def run(self, query: str, days: int) -> list[dict]:
+        rows = self.source.run(query, days)
+        marker = re.match(r"\s*// triage:(\S+) (.+)", query)
+        if marker:
+            self.context[f"{marker.group(1)}|{marker.group(2).strip()}"] = rows
+        return rows
+
+
 class SentinelSource:
     """Runs KQL against a Log Analytics workspace with the caller's Azure sign-in."""
 
@@ -74,8 +88,12 @@ class FileSource:
         data = json.loads(Path(path).read_text())
         self.incidents = data["incidents"]
         self.alerts = data["alerts"]
+        self.context = data.get("context", {})
 
     def run(self, query: str, days: int) -> list[dict]:
+        marker = re.match(r"\s*// triage:(\S+) (.+)", query)
+        if marker:
+            return self.context.get(f"{marker.group(1)}|{marker.group(2).strip()}", [])
         if query.lstrip().startswith("SecurityIncident"):
             match = re.search(r"IncidentNumber == (\d+)", query)
             if match:
